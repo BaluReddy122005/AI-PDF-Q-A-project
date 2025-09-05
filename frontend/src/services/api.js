@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const API_URL = "https://ai-pdf-q-a-project-4.onrender.com"; // Deployed backend URL
+const API_URL = "http://127.0.0.1:8000";
 
-export const uploadFile = async (workspace_id, file) => {
+export const uploadPDF = async (workspaceId, file) => {
   const formData = new FormData();
-  formData.append("workspace_id", workspace_id);
+  formData.append("workspace_id", workspaceId);
   formData.append("file", file);
 
   const response = await axios.post(`${API_URL}/upload`, formData, {
@@ -13,11 +13,11 @@ export const uploadFile = async (workspace_id, file) => {
   return response.data;
 };
 
-export const askQuestion = async (workspace_id, question) => {
-  const formData = new FormData();
-  formData.append("workspace_id", workspace_id);
-  formData.append("question", question);
-
-  const response = await axios.post(`${API_URL}/chat`, formData);
+export const askQuestion = async (workspaceId, question) => {
+  const response = await axios.post(`${API_URL}/chat`, {
+    workspace_id: workspaceId,
+    question: question,
+    top_k: 5, // optional (default=5 in backend)
+  });
   return response.data;
 };
