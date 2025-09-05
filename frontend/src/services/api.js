@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://127.0.0.1:8000"; // Backend URL
+const API_URL = "https://ai-pdf-q-a-project-4.onrender.com"; // Deployed backend URL
 
 export const uploadFile = async (workspace_id, file) => {
   const formData = new FormData();
@@ -8,9 +8,7 @@ export const uploadFile = async (workspace_id, file) => {
   formData.append("file", file);
 
   const response = await axios.post(`${API_URL}/upload`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
+    headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;
 };
